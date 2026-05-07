@@ -3,5 +3,7 @@ Review Text Analysis
 Total Characters: 556
 Good Reviews: 11
 Bad Reviews: 9
-Percentage of Good Reviews: 55.0%
-Overall Rating: Mixed
+Long Reviews:0
+Short Reviews:11
+Percentage of Good Reviews: 11.34%
+Overall Rating: Negative

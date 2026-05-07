@@ -10,6 +10,7 @@ Program Requirements:
 - Count the total number of characters in the file
 - Count how many reviews contain "good"
 - Count how many reviews contain "bad"
+- Count how many reviews have more than or equal 20 characters = long review
 - Calculate the percentage of good reviews
 - Determine the overall rating:
     70% and above → Positive
@@ -28,6 +29,8 @@ Print and save the result in this format:
     Total Characters: <number>
     Good Reviews: <number>
     Bad Reviews: <number>
+    Long Reviews: <number>
+    Short Reviews: <number>
     Percentage of Good Reviews: <value>%
     Overall Rating: <rating>
 
@@ -39,14 +42,26 @@ Print and save the result in this format:
 # ============================================================
 with open("reviews.txt", "r") as file:
     content = file.read().lower()
-reviews = content.split("\n")
-total_characters = len(content)
+
+
 # ============================================================
 # Step 3: Count characters and good or bad reviews
 # ============================================================
 good_count = 0
 bad_count = 0
+long_reviews=0
+short_reviews=0
 
+for i,line in enumerate("reviews.txt"):
+    reviews2=line.split()
+    characters=len(line)
+    if characters>=20:
+        long_reviews+=1
+    else:
+        short_reviews+=1
+
+reviews = content.split()
+total_characters = len(content)
 for review in reviews:
     if "good" in review:
         good_count += 1
@@ -81,6 +96,8 @@ result += "------------------------------\n"
 result += "Total Characters: " + str(total_characters) + "\n"
 result += "Good Reviews: " + str(good_count) + "\n"
 result += "Bad Reviews: " + str(bad_count) + "\n"
+result += "Long Reviews:" +str(long_reviews)+ "\n"
+result += "Short Reviews:" + str(short_reviews) + "\n"
 result += "Percentage of Good Reviews: " + str(percentage) + "%\n"
 result += "Overall Rating: " + rating
 
